@@ -18,18 +18,6 @@ detected_universe <- function(x) {
 }
 
 #' @export
-detected_universe.glyexp_experiment <- function(x) {
-  .check_universe_meta_data(x$meta_data, input_type = "exp")
-  if (!"protein" %in% colnames(x$var_info)) {
-    cli::cli_abort(c(
-      "There must be a {.field protein} column in the {.field var_info} of the experiment.",
-      "i" = "Did you accidentally remove the {.field protein} column?"
-    ))
-  }
-  x$var_info$protein
-}
-
-#' @export
 #' @importFrom SummarizedExperiment rowData
 detected_universe.GlycoproteomicSE <- function(x) {
   row_data <- SummarizedExperiment::rowData(x)
@@ -44,10 +32,10 @@ detected_universe.GlycoproteomicSE <- function(x) {
 
 #' @export
 detected_universe.glystats_res <- function(x) {
-  .check_universe_meta_data(x$meta_data, input_type = "res")
+  .check_universe_meta_data(x$meta_data)
   if (!"protein" %in% colnames(x$tidy_result)) {
     cli::cli_abort(c(
-      "There must be a {.field protein} column in the {.field var_info} of the experiment.",
+      "There must be a {.field protein} column in the {.field tidy_result} of the glystats result.",
       "i" = "Did you accidentally set `add_info = FALSE` when calling the {.pkg glystats} function?"
     ))
   }
@@ -56,17 +44,14 @@ detected_universe.glystats_res <- function(x) {
 
 #' Check the meta-data of input for `detected_universe()`
 #' @param meta The meta data.
-#' @param input_type "exp" for experiment, "res" for glystats result.
 #' @noRd
-.check_universe_meta_data <- function(meta, input_type = c("exp", "res")) {
-  # If `meta`` is NULL, `input_type`` cannot be "exp",
-  # because the legacy container enforces a `meta_data` field.
-  if (is.null(meta) && input_type == "res") {
+.check_universe_meta_data <- function(meta) {
+  if (is.null(meta)) {
     # The only reason for this case is that the user is using
     # a glystats version before 0.8.0.
     cli::cli_abort(c(
       "Cannot decide experiment type because a {.field meta_data} field is missing.",
-      "i" = "You might need to update {.pkg glystats} to the lastest version.",
+      "i" = "You might need to update {.pkg glystats} to the latest version.",
       "i" = "Current {.pkg glystats} version: {.val {(.get_glystats_version())}}"
     ))
   }
