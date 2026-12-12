@@ -17,7 +17,9 @@ detected_universe(x)
 
   A
   [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html)
-  or a `glystats` result.
+  or a `glystats` result with a `protein` column. If the result
+  specifies an `exp_type`, it must be `"glycoproteomics"` or
+  `"traitproteomics"`.
 
 ## Value
 
