@@ -2,6 +2,8 @@
 
 ## glyfun (development version)
 
+## glyfun 0.3.0
+
 ### Breaking changes
 
 - [`detected_universe()`](https://glycoverse.github.io/glyfun/dev/reference/detected_universe.md)
