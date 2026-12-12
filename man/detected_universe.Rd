@@ -7,7 +7,9 @@
 detected_universe(x)
 }
 \arguments{
-\item{x}{A \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}} or a \code{glystats} result.}
+\item{x}{A \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}} or a \code{glystats} result with a
+\code{protein} column. If the result specifies an \code{exp_type}, it must be
+\code{"glycoproteomics"} or \code{"traitproteomics"}.}
 }
 \value{
 A character vector of protein UniProt IDs.

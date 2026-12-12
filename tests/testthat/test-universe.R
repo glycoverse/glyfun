@@ -99,13 +99,21 @@ test_that("detected_universe errors on glystats_res with NULL meta_data", {
 })
 
 
-test_that("detected_universe errors on glystats_res missing exp_type in meta_data", {
-  res <- .mock_glystats_res()
-  res$meta_data$exp_type <- NULL
-  expect_error(
-    detected_universe(res),
-    "There is no"
+test_that("detected_universe reads proteins from native glystats results", {
+  gp <- glyexp::filter_col(glyexp::real_experiment, group %in% c("C", "H"))
+  gp <- gp[stats::complete.cases(SummarizedExperiment::assay(gp)), ]
+  gp <- gp[seq_len(5), ]
+  S4Vectors::metadata(gp)$exp_type <- NULL
+
+  result <- suppressMessages(glystats::gly_ttest(gp))
+  expect_null(result$meta_data$exp_type)
+  expect_identical(
+    detected_universe(result),
+    SummarizedExperiment::rowData(gp)$protein
   )
+
+  no_info <- suppressMessages(glystats::gly_ttest(gp, add_info = FALSE))
+  expect_error(detected_universe(no_info), "protein")
 })
 
 

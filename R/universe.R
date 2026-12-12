@@ -4,7 +4,9 @@
 #' [glyexp::GlycoproteomicSE()] or a `glystats` result.
 #' It can be readily passed to the `universe` parameter of all `glyfun` functions.
 #'
-#' @param x A [glyexp::GlycoproteomicSE()] or a `glystats` result.
+#' @param x A [glyexp::GlycoproteomicSE()] or a `glystats` result with a
+#'   `protein` column. If the result specifies an `exp_type`, it must be
+#'   `"glycoproteomics"` or `"traitproteomics"`.
 #' @returns A character vector of protein UniProt IDs.
 #' @examples
 #' library(glyexp)
@@ -56,14 +58,12 @@ detected_universe.glystats_res <- function(x) {
     ))
   }
 
-  exp_type <- meta$exp_type
+  # Native GlycoproteomicSE results can carry protein annotations without
+  # duplicating the container type in metadata.
+  exp_type <- meta[["exp_type"]]
   if (is.null(exp_type)) {
-    cli::cli_abort(c(
-      "There is no {.field exp_type} in the meta data.",
-      "i" = "This might be a bug. Please create a issue on GitHub."
-    ))
+    return(invisible(NULL))
   }
-
   if (!exp_type %in% c("glycoproteomics", "traitproteomics")) {
     cli::cli_abort(c(
       "Experiment type must be one of {.val glycoproteomics} or {.val traitproteomics}",
