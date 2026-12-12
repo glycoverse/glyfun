@@ -2,7 +2,7 @@
 
 ## Breaking changes
 
-* `detected_universe()` no longer accepts `glyexp::experiment()` objects. Pass a `GlycoproteomicSE` or a glystats result with protein annotations.
+* `detected_universe()` no longer accepts `glyexp::experiment()` objects. Pass a `GlycoproteomicSE` or a glystats result with protein annotations. (#9)
 
 # glyfun 0.2.0
 
