@@ -1,5 +1,13 @@
 # glyfun (development version)
 
+## Breaking changes
+
+* `detected_universe()` no longer accepts `glyexp::experiment()` objects. Pass a `GlycoproteomicSE` or a glystats result with protein annotations. (#9)
+
+## Bug fixes
+
+* `detected_universe()` now reads protein annotations from glystats results even when a `GlycoproteomicSE` has no `exp_type` metadata. (#9)
+
 # glyfun 0.2.0
 
 ## New features
